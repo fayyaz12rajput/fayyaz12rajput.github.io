@@ -3,34 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Flex — New Movies, Dramas, Music &amp; Trailers</title>
-<meta name="description" content="New Flex brings you information about everything new that releases: new movies, dramas and TV shows, music and songs, videos and trailers.">
+<title>New Flex — New Movies, TV Shows, Music &amp; Trailers</title>
+<meta name="description" content="New Flex brings you everything new in entertainment: new movies, dramas and TV shows, music and songs, videos and trailers — always up to date. Free for Android.">
+<link rel="icon" type="image/png" href="images/app-icon.png">
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0B1026; color: #E5E7EB; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 64px 20px; text-align: center; }
-  .badge { display: inline-block; background: #C8102E; color: #fff; font-weight: 800; font-size: 40px; padding: 18px 28px; border-radius: 20px; line-height: 1.1; }
-  .badge span { color: #0B1026; }
-  h1 { font-size: 28px; margin: 28px 0 8px; color: #fff; }
-  p { color: #9CA3AF; font-size: 17px; line-height: 1.6; }
-  .btn { display: inline-block; margin-top: 24px; background: #22D3EE; color: #0B1026; font-weight: 700; font-size: 17px; text-decoration: none; padding: 14px 28px; border-radius: 12px; }
-  .features { text-align: left; margin: 36px auto 0; max-width: 480px; }
-  .features li { margin: 10px 0; color: #E5E7EB; }
-  .foot { margin-top: 48px; font-size: 13px; color: #6B7280; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0B1026; color: #E5E7EB; line-height: 1.6; }
+  a { color: #22D3EE; }
+  .nav { position: sticky; top: 0; background: rgba(11,16,38,.95); border-bottom: 1px solid #26304d; padding: 12px 20px; display: flex; align-items: center; gap: 18px; z-index: 10; }
+  .nav img { width: 38px; height: 38px; border-radius: 10px; }
+  .nav .brand { font-size: 20px; font-weight: 800; color: #fff; text-decoration: none; margin-right: auto; }
+  .nav .brand span { color: #C8102E; }
+  .nav a.link { color: #C9CEDB; text-decoration: none; font-size: 15px; }
+  .nav a.link:hover { color: #fff; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .hero { text-align: center; padding: 56px 20px 40px; }
+  .hero img.logo { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .hero h1 { font-size: 40px; color: #fff; margin: 24px 0 8px; line-height: 1.2; }
+  .hero p.lead { color: #9CA3AF; font-size: 18px; max-width: 620px; margin: 0 auto; }
+  .btn { display: inline-block; margin-top: 26px; background: #C8102E; color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; padding: 15px 32px; border-radius: 12px; }
+  .btn:hover { background: #e01236; }
+  .btn.ghost { background: transparent; border: 1px solid #22D3EE; color: #22D3EE; font-size: 16px; padding: 13px 24px; margin-left: 10px; }
+  .ver { margin-top: 14px; color: #6B7280; font-size: 14px; }
+  section { padding: 36px 0; }
+  h2 { color: #fff; font-size: 26px; margin: 0 0 16px; }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tabs button { background: #171E3D; color: #E5E7EB; border: 1px solid #26304d; font-size: 15px; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .tabs button.active { background: #C8102E; border-color: #C8102E; color: #fff; }
+  .panel { display: none; background: #171E3D; border: 1px solid #26304d; border-radius: 14px; padding: 22px 26px; }
+  .panel.active { display: block; }
+  .panel li { margin: 8px 0; }
+  .gallery { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; }
+  .gallery figure { margin: 0; flex: 0 0 auto; text-align: center; }
+  .gallery img { height: 420px; border-radius: 16px; border: 1px solid #26304d; }
+  .gallery figcaption { color: #9CA3AF; font-size: 14px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #171E3D; border: 1px solid #26304d; border-radius: 14px; padding: 20px; }
+  .card h3 { color: #fff; margin: 0 0 6px; font-size: 18px; }
+  .card p { color: #9CA3AF; margin: 0; font-size: 15px; }
+  .newbox { background: #171E3D; border: 1px solid #26304d; border-radius: 14px; padding: 22px 26px; }
+  .newbox li { margin: 8px 0; }
+  details { background: #171E3D; border: 1px solid #26304d; border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; color: #fff; }
+  details p { color: #9CA3AF; margin: 10px 0 0; }
+  .cta { text-align: center; background: #C8102E; border-radius: 16px; padding: 36px 20px; margin: 20px 0 48px; }
+  .cta h2 { margin: 0 0 8px; }
+  .cta p { color: #ffe3e8; margin: 0; }
+  .cta .btn { background: #fff; color: #C8102E; }
+  .foot { border-top: 1px solid #26304d; padding: 28px 20px 40px; color: #6B7280; font-size: 14px; text-align: center; }
+  .foot a { color: #9CA3AF; }
 </style>
 </head>
 <body>
+  <nav class="nav">
+    <img src="images/app-icon.png" alt="New Flex icon">
+    <a class="brand" href="index.html">New <span>Flex</span></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="download.html">Download</a>
+    <a class="link" href="about.html">About Us</a>
+    <a class="link" href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+
   <div class="wrap">
-    <div class="badge">New<br><span>Flex</span></div>
-    <h1>Everything new, in one place</h1>
-    <p>New Flex brings you information about everything new that releases: new movies, dramas and TV shows, music and songs, videos and trailers — always up to date.</p>
-    <a class="btn" href="https://github.com/fayyaz12rajput/newflex-app/releases/tag/v1.0">Download New Flex (Android APK)</a>
-    <ul class="features">
-      <li>New and trending movies</li>
-      <li>New dramas &amp; TV shows</li>
-      <li>New music &amp; songs</li>
-      <li>Trailers that play inside the app</li>
-    </ul>
-    <p class="foot">New Flex — by Muhammad Fayyaz, RAJYAZ</p>
+    <div class="hero">
+      <img class="logo" src="images/app-icon.png" alt="New Flex app icon">
+      <h1>Everything new, in one place</h1>
+      <p class="lead">New Flex brings you information about everything new that releases: new movies, dramas and TV shows, music and songs, videos and trailers — always up to date.</p>
+      <a class="btn" href="https://github.com/fayyaz12rajput/newflex-app/releases/download/v1.2/app-release.apk">Download New Flex (Android APK)</a>
+      <a class="btn ghost" href="download.html">All download options</a>
+      <p class="ver">Version 1.2 &nbsp;•&nbsp; Android 7.0+ &nbsp;•&nbsp; 15.8 MB &nbsp;•&nbsp; Free</p>
+    </div>
+
+    <section>
+      <h2>Explore New Flex</h2>
+      <div class="tabs">
+        <button class="active" onclick="showTab('movies', this)">Movies</button>
+        <button onclick="showTab('tv', this)">TV Shows</button>
+        <button onclick="showTab('music', this)">Music</button>
+        <button onclick="showTab('trailers', this)">Trailers</button>
+      </div>
+      <div id="movies" class="panel active">
+        <ul>
+          <li>Trending, Top Rated, Popular, Now Playing and Upcoming movies.</li>
+          <li>200+ movies on the Home screen, with 10 sections on the Movies page.</li>
+          <li>Full details for every title: story, budget, cast with photos, actor profiles, images and videos.</li>
+          <li>Top 10 actors in circles at the end of the Home page.</li>
+        </ul>
+      </div>
+      <div id="tv" class="panel">
+        <ul>
+          <li>New dramas and TV shows, updated automatically as they release.</li>
+          <li>10 sections including Trending, Top Rated, Popular and Airing Today.</li>
+          <li>Full cast, episode information and actor profiles.</li>
+          <li>Top actors in circles at the end of the TV page.</li>
+        </ul>
+      </div>
+      <div id="music" class="panel">
+        <ul>
+          <li>A Spotify-style music page with Top Artists, Top Songs and New Albums.</li>
+          <li>Discover trending songs and artists every day.</li>
+          <li>Top 10 singers in circles at the end of the Home page.</li>
+          <li>Browse Spotify charts and Apple Music links inside the app.</li>
+        </ul>
+      </div>
+      <div id="trailers" class="panel">
+        <ul>
+          <li>Watch official trailers inside the app — no extra app or login needed.</li>
+          <li>Every movie and show page lists all its YouTube videos.</li>
+          <li>Trailers open in the app, with a full-screen video player.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>See it in action</h2>
+      <div class="gallery">
+        <figure><img src="images/screenshot-home.png" alt="New Flex home screen"><figcaption>Home</figcaption></figure>
+        <figure><img src="images/screenshot-movies.png" alt="New Flex movies page"><figcaption>Movies</figcaption></figure>
+        <figure><img src="images/screenshot-tvshows.png" alt="New Flex TV shows page"><figcaption>TV Shows</figcaption></figure>
+        <figure><img src="images/screenshot-music.png" alt="New Flex music page"><figcaption>Music</figcaption></figure>
+        <figure><img src="images/screenshot-notifications.png" alt="New Flex notifications"><figcaption>Release notifications</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why New Flex?</h2>
+      <div class="grid">
+        <div class="card"><h3>Always up to date</h3><p>New movies, shows, songs and trailers appear automatically — you never miss a release.</p></div>
+        <div class="card"><h3>Full details</h3><p>Story, budget, cast with photos, actor profiles, image galleries and videos for every title.</p></div>
+        <div class="card"><h3>Trailers in-app</h3><p>Official trailers play inside the app. Nothing opens in an outside browser.</p></div>
+        <div class="card"><h3>Music, Spotify-style</h3><p>Top artists, top songs and new albums on a music page built like Spotify.</p></div>
+        <div class="card"><h3>Release notifications</h3><p>Get notified about today's new movies, TV shows and music. Turn it on or off anytime.</p></div>
+        <div class="card"><h3>Guest mode</h3><p>Browse straight away — no account needed. Sign up only if you want a profile.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What's new in version 1.2</h2>
+      <div class="newbox">
+        <ul>
+          <li>Guest mode — open the app and browse right away, login is optional.</li>
+          <li>Editable profile — change your name and country after login.</li>
+          <li>Profile photo upload and YouTube, Facebook and Instagram links on your profile.</li>
+          <li>Release notifications — bell icon and a notifications screen for today's releases.</li>
+          <li>Working password reset from the login screen.</li>
+          <li>In-app update prompts and a signed release that installs over the old version.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is New Flex free?</summary><p>Yes. New Flex is free to download and use. It shows ads, which keep the app free.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. You can browse as a guest. An account is optional — it lets you keep a profile with a photo and social links.</p></details>
+      <details><summary>Where does the information come from?</summary><p>Movie and TV information comes from The Movie Database (TMDB), music from the iTunes Search API, and trailers from YouTube. New releases appear automatically.</p></details>
+      <details><summary>Can I watch full movies in the app?</summary><p>No. New Flex is an information and discovery guide — it shows details, cast, images and official trailers. It does not stream or download full movies.</p></details>
+      <details><summary>How do I install the APK?</summary><p>Tap Download, then allow installation from your browser when your phone asks. The app installs over older versions — no need to uninstall first. See the <a href="download.html">Download page</a> for step-by-step instructions.</p></details>
+    </section>
+
+    <div class="cta">
+      <h2>Get New Flex today</h2>
+      <p>Free for Android. New movies, shows, songs and trailers — all in one place.</p>
+      <a class="btn" href="https://github.com/fayyaz12rajput/newflex-app/releases/download/v1.2/app-release.apk">Download APK — v1.2</a>
+    </div>
   </div>
+
+  <footer class="foot">
+    <p><a href="index.html">Home</a> &nbsp;•&nbsp; <a href="download.html">Download</a> &nbsp;•&nbsp; <a href="about.html">About Us</a> &nbsp;•&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;•&nbsp; <a href="mailto:mfayyazrajput1@gmail.com">Contact</a></p>
+    <p>© 2026 New Flex — Muhammad Fayyaz. All rights reserved.</p>
+  </footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+</script>
 </body>
 </html>
