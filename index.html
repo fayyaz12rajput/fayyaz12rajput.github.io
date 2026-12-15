@@ -12,8 +12,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Flex — New Movies, TV Shows, Music &amp; Trailers</title>
-<meta name="description" content="New Flex brings you everything new in entertainment: new movies, dramas and TV shows, music and songs, videos and trailers — always up to date. Free for Android.">
+<title>New Flex — New Movies, TV Shows &amp; Trailers</title>
+<meta name="description" content="New Flex brings you everything new in entertainment: new movies, dramas and TV shows, videos and trailers — always up to date. Free for Android.">
 <link rel="icon" type="image/png" href="images/app-icon.png">
 <style>
   * { box-sizing: border-box; }
@@ -77,7 +77,7 @@
     <div class="hero">
       <img class="logo" src="images/app-icon.png" alt="New Flex app icon">
       <h1>Everything new, in one place</h1>
-      <p class="lead">New Flex brings you information about everything new that releases: new movies, dramas and TV shows, music and songs, videos and trailers — always up to date.</p>
+      <p class="lead">New Flex brings you information about everything new that releases: new movies, dramas and TV shows, videos and trailers — always up to date.</p>
       <a class="btn" href="https://github.com/fayyaz12rajput/newflex-app/releases/download/v1.5/NewFlex-v1.5.apk">Download New Flex (Android APK)</a>
       <a class="btn ghost" href="download.html">All download options</a>
       <p class="ver">Version 1.5 &nbsp;•&nbsp; Android 7.0+ &nbsp;•&nbsp; 17.7 MB &nbsp;•&nbsp; Free</p>
@@ -88,14 +88,13 @@
       <div class="tabs">
         <button class="active" onclick="showTab('movies', this)">Movies</button>
         <button onclick="showTab('tv', this)">TV Shows</button>
-        <button onclick="showTab('music', this)">Music</button>
         <button onclick="showTab('trailers', this)">Trailers</button>
       </div>
       <div id="movies" class="panel active">
         <ul>
           <li>Trending, Top Rated, Popular, Now Playing and Upcoming movies.</li>
           <li>200+ movies on the Home screen, with 10 sections on the Movies page.</li>
-          <li>Full details for every title: story, budget, cast with photos, actor profiles, images and videos.</li>
+          <li>Full details for every title: story, budget, cast with photos, actor pages, images and videos.</li>
           <li>Top 10 actors in circles at the end of the Home page.</li>
         </ul>
       </div>
@@ -103,24 +102,15 @@
         <ul>
           <li>New dramas and TV shows, updated automatically as they release.</li>
           <li>10 sections including Trending, Top Rated, Popular and Airing Today.</li>
-          <li>Full cast, episode information and actor profiles.</li>
+          <li>Full cast, episode information and actor pages.</li>
           <li>Top actors in circles at the end of the TV page.</li>
-        </ul>
-      </div>
-      <div id="music" class="panel">
-        <ul>
-          <li>A YouTube Music–style home page with Quick Picks, Charts, New Releases and Top Channels — all inside the app.</li>
-          <li>Browse songs by genre: Pop, Hip-Hop/Rap, Rock, R&amp;B/Soul, Dance, Electronic, Latin, Country and K-Pop.</li>
-          <li>Discover trending songs and artists every day.</li>
-          <li>Top 10 singers in circles at the end of the Home page.</li>
-          <li>All music plays inside the app via YouTube — no extra app needed.</li>
         </ul>
       </div>
       <div id="trailers" class="panel">
         <ul>
-          <li>Watch official trailers inside the app — no extra app or login needed.</li>
-          <li>Every movie and show page lists all its YouTube videos.</li>
-          <li>Trailers open in the app, with a full-screen video player.</li>
+          <li>Watch official trailers on YouTube.</li>
+          <li>Every movie and show page lists its YouTube videos.</li>
+          <li>Tap Watch on YouTube to open a trailer or video on YouTube.</li>
         </ul>
       </div>
     </section>
@@ -131,7 +121,6 @@
         <figure><img src="images/screenshot-home.png" alt="New Flex home screen"><figcaption>Home</figcaption></figure>
         <figure><img src="images/screenshot-movies.png" alt="New Flex movies page"><figcaption>Movies</figcaption></figure>
         <figure><img src="images/screenshot-tvshows.png" alt="New Flex TV shows page"><figcaption>TV Shows</figcaption></figure>
-        <figure><img src="images/screenshot-music.png" alt="New Flex music page"><figcaption>Music</figcaption></figure>
         <figure><img src="images/screenshot-notifications.png" alt="New Flex notifications"><figcaption>Release notifications</figcaption></figure>
       </div>
     </section>
@@ -139,12 +128,12 @@
     <section>
       <h2>Why New Flex?</h2>
       <div class="grid">
-        <div class="card"><h3>Always up to date</h3><p>New movies, shows, songs and trailers appear automatically — you never miss a release.</p></div>
-        <div class="card"><h3>Full details</h3><p>Story, budget, cast with photos, actor profiles, image galleries and videos for every title.</p></div>
-        <div class="card"><h3>Trailers in-app</h3><p>Official trailers play inside the app. Nothing opens in an outside browser.</p></div>
-        <div class="card"><h3>Music, YouTube Music–style</h3><p>Quick Picks, Charts, New Releases and top channels on a music page built like YouTube Music.</p></div>
-        <div class="card"><h3>Release notifications</h3><p>Get notified about today's new movies, TV shows and music. Turn it on or off anytime.</p></div>
-        <div class="card"><h3>Guest mode</h3><p>Browse straight away — no account needed. Sign up only if you want a profile.</p></div>
+        <div class="card"><h3>Always up to date</h3><p>New movies, shows and trailers appear automatically — you never miss a release.</p></div>
+        <div class="card"><h3>Full details</h3><p>Story, budget, cast with photos, actor pages, image galleries and videos for every title.</p></div>
+        <div class="card"><h3>Watch on YouTube</h3><p>Tap Watch on YouTube to open official trailers and videos on YouTube.</p></div>
+        <div class="card"><h3>Search at the top</h3><p>Search for movies and TV shows from the search bar at the top of the screen.</p></div>
+        <div class="card"><h3>Same-day release notifications</h3><p>Get notified only about movies and TV shows releasing that day — no notification when nothing releases. Turn it on or off anytime.</p></div>
+        <div class="card"><h3>No login</h3><p>Open the app and start browsing straight away — no login needed.</p></div>
       </div>
     </section>
 
@@ -152,24 +141,10 @@
       <h2>What's new in Version 1.5</h2>
       <div class="newbox">
         <ul>
-          <li>Firebase Analytics — app usage now appears in Google Analytics, alongside the website.</li>
-          <li>Fixed YouTube player — videos now play with a simple embed, no more "Video player configuration error (Error 153)".</li>
-          <li>Free with ads — banner ads inside the page content, 2 on every page.</li>
-          <li>Music by genre — browse songs in Pop, Hip-Hop/Rap, Rock, R&amp;B/Soul, Dance, Electronic, Latin, Country and K-Pop.</li>
-          <li>Update popup on the Home screen when a new version is available.</li>
-          <li>Profile view — your profile opens as a public page with photo, name, country, phone, email and bio; tap Edit to change it.</li>
-          <li>Delete Account — remove your account right inside the app, or from our website.</li>
-          <li>Stay logged in — once you log in, you stay logged in until you uninstall the app or log out yourself. Login is now the first option; Sign up is a link below it.</li>
-          <li>Release notifications only for movies and shows releasing that day — no notification when nothing releases.</li>
-          <li>Privacy consent and TMDB credit added.</li>
-          <li>Music in YouTube Music home format — Quick Picks, Charts, New Releases, Top Channels and Moods &amp; Genres, all in-app via YouTube.</li>
-          <li>Top Channels — tap any artist's channel to open its page with its releasing songs and videos, channel-only.</li>
-          <li>Profile in YouTube-channel style — photo, name, @NF- handle, bio and your social icons below, just like a YouTube channel page.</li>
-          <li>WhatsApp-style chat — message other users from their public profile; photo, name and Gmail on the side, Online with a green dot or Offline with a red dot, and all your conversations stay saved in the chat box.</li>
-          <li>Settings — Change Password, Privacy, Delete Account, Log Out and all content pages (Home, Download New Versions, About Us, Privacy Policy) now live inside Settings and open in-app.</li>
-          <li>YouTube in-app player — trailers and songs play inside the app, and official full movies play free on a movie's own detail page when available on YouTube.</li>
-          <li>Inline YouTube player — tap any video to play it right there in place, autoplay, YouTube-style controls, never leaves the app.</li>
-          <li>Forced update — when a new version releases you get a warning, and after a 14-day grace period the old version locks until you update.</li>
+          <li><strong>No login</strong> — open the app and start browsing straight away. No login needed.</li>
+          <li><strong>Watch on YouTube</strong> — tap Watch on YouTube to open trailers and videos on YouTube.</li>
+          <li><strong>Search at the top</strong> — search for movies and TV shows from the search bar at the top of the screen.</li>
+          <li><strong>Same-day release notifications</strong> — get notified only about movies and TV shows releasing that day, with no notification when nothing releases.</li>
         </ul>
       </div>
     </section>
@@ -177,15 +152,15 @@
     <section>
       <h2>Frequently asked questions</h2>
       <details><summary>Is New Flex free?</summary><p>Yes. New Flex is free to download and use. It shows ads, which keep the app free.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. You can browse as a guest. An account is optional — it lets you keep a profile with a photo and social links.</p></details>
-      <details><summary>Where does the information come from?</summary><p>Movie and TV information comes from The Movie Database (TMDB), music from YouTube, and trailers from YouTube. New releases appear automatically.</p></details>
-      <details><summary>Can I watch full movies in the app?</summary><p>No. New Flex is an information and discovery guide — it shows details, cast, images and official trailers. It does not stream or download full movies.</p></details>
+      <details><summary>Do I need to log in?</summary><p>No. There is no login — just open the app and start browsing.</p></details>
+      <details><summary>Where does the information come from?</summary><p>Movie and TV information comes from The Movie Database (TMDB), and trailers and videos come from YouTube. New releases appear automatically.</p></details>
+      <details><summary>Can I watch full movies?</summary><p>No. New Flex is an information and discovery guide — it shows details, cast, images and official trailers. It does not stream or download full movies.</p></details>
       <details><summary>How do I install the APK?</summary><p>Tap Download, then allow installation from your browser when your phone asks. The app installs over older versions — no need to uninstall first. See the <a href="download.html">Download page</a> for step-by-step instructions.</p></details>
     </section>
 
     <div class="cta">
       <h2>Get New Flex today</h2>
-      <p>Free for Android. New movies, shows, songs and trailers — all in one place.</p>
+      <p>Free for Android. New movies, shows and trailers — all in one place.</p>
       <a class="btn" href="https://github.com/fayyaz12rajput/newflex-app/releases/download/v1.5/NewFlex-v1.5.apk">Download APK — v1.5</a>
     </div>
   </div>
